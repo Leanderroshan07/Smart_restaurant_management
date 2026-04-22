@@ -1,0 +1,234 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-200..200');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  
+  /* Aquatic Cyan/Green Theme */
+  --primary-cyan: #4be277;
+  --primary-cyan-light: #6bff8f;
+  --primary-cyan-dark: #22c55e;
+  --secondary-cyan: #00d9ff;
+  --tertiary-orange: #ffba61;
+  
+  /* Glassmorphism Surfaces */
+  --glass-deep: rgba(11, 20, 38, 0.6);
+  --glass-medium: rgba(22, 33, 62, 0.4);
+  --glass-light: rgba(45, 52, 73, 0.3);
+  
+  /* Text Colors */
+  --text-primary: #dae2fd;
+  --text-secondary: #bccbb9;
+  --text-dim: #7a8a9e;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  @apply bg-[#0b1326] text-[#dae2fd] overflow-x-hidden;
+  background: linear-gradient(135deg, #0b1326 0%, #0f1a32 50%, #0a1424 100%);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.material-symbols-outlined {
+  font-family: 'Material Symbols Outlined' !important;
+  font-weight: normal;
+  font-style: normal;
+  font-size: 24px;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  -webkit-font-feature-settings: 'liga';
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Poppins', sans-serif;
+  @apply font-bold tracking-tight;
+}
+
+#root {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0b1326 0%, #0f1a32 50%, #0a1424 100%);
+}
+
+/* Animation Classes */
+@keyframes glass-shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+.glass-shimmer {
+  animation: glass-shimmer 3s infinite;
+  background: linear-gradient(90deg, var(--glass-medium) 0%, rgba(75, 226, 119, 0.1) 50%, var(--glass-medium) 100%);
+  background-size: 1000px 100%;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.float {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* Utility Classes for Aquatic Theme */
+.bg-dark-primary {
+  @apply bg-[#0b1326];
+}
+
+.bg-dark-secondary {
+  @apply bg-[#0f1a32];
+}
+
+.border-cyan-subtle {
+  @apply border border-white/[0.08];
+}
+
+.border-cyan-accent {
+  @apply border border-[#4be277]/30 hover:border-[#4be277]/60 transition-colors;
+}
+
+/* Backdrop Effects */
+.backdrop-blur-sm {
+  backdrop-filter: blur(4px);
+}
+
+.backdrop-blur-md {
+  backdrop-filter: blur(8px);
+}
+
+.backdrop-blur-lg {
+  backdrop-filter: blur(16px);
+}
+
+.backdrop-blur-xl {
+  backdrop-filter: blur(20px);
+}
+
+/* Custom Focus States */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  @apply outline-none ring-2 ring-[#4be277] ring-offset-2 ring-offset-[#0b1326];
+}
+.glass-panel {
+  background: var(--glass-deep);
+  backdrop-filter: blur(20px);
+  @apply border border-white/[0.08] shadow-2xl;
+}
+
+.glass-card {
+  background: var(--glass-medium);
+  backdrop-filter: blur(12px);
+  @apply border border-white/[0.06] shadow-xl;
+}
+
+.glass-card-soft {
+  background: var(--glass-light);
+  backdrop-filter: blur(8px);
+  @apply border border-white/[0.05];
+}
+
+.glass-card-hover {
+  @apply hover:bg-[#171f33]/60 hover:border-white/10 hover:shadow-[0_20px_50px_rgba(74,222,128,0.15)] transition-all duration-300 hover:-translate-y-[8px];
+}
+
+.glass-button {
+  background: rgba(75, 226, 119, 0.1);
+  backdrop-filter: blur(10px);
+  @apply border border-primary/30 text-primary hover:bg-primary/20 hover:border-primary/60 transition-all duration-300 active:scale-95;
+}
+
+/* Aquatic Cyan Gradients */
+.gradient-cyan {
+  background: linear-gradient(135deg, rgba(74, 226, 119, 0.2) 0%, rgba(0, 217, 255, 0.1) 100%);
+}
+
+.gradient-cyan-border {
+  position: relative;
+  background: var(--glass-medium);
+  backdrop-filter: blur(12px);
+  border: 1px solid transparent;
+  background-clip: padding-box;
+}
+
+.gradient-cyan-border::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(74, 226, 119, 0.3), rgba(0, 217, 255, 0.2));
+  border-radius: inherit;
+  padding: 1px;
+  margin: -1px;
+  z-index: -1;
+}
+
+/* Text Color Utilities */
+.text-cyan-accent {
+  @apply text-[#4be277];
+}
+
+.text-cyan-light {
+  @apply text-[#6bff8f];
+}
+
+.text-cyan-dim {
+  @apply text-[#7a8a9e];
+}
+
+/* Glow Effects */
+.glow-cyan {
+  box-shadow: 0 0 20px rgba(74, 226, 119, 0.3);
+}
+
+.glow-cyan-sm {
+  box-shadow: 0 0 10px rgba(74, 226, 119, 0.15);
+}
+
+.glow-cyan-lg {
+  box-shadow: 0 0 40px rgba(74, 226, 119, 0.25), inset 0 0 20px rgba(74, 226, 119, 0.05);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-white/5 rounded-full;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-gradient-to-b from-[#4be277] to-[#00d9ff] rounded-full hover:from-[#6bff8f] hover:to-[#00e5ff] transition-all duration-300;
+  box-shadow: inset 0 0 6px rgba(75, 226, 119, 0.3);
+}
