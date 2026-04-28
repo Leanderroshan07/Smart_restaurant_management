@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
+import { API_BASE_URL } from '../lib/api';
 
 interface User {
   id: string;
@@ -40,15 +41,20 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setIsLoading(true);
     setError(null);
     try {
-      const response = await fetch('http://localhost:5000/api/auth/login', {
+      const response = await fetch(`${API_BASE_URL}/auth/login`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, password }),
       });
 
       if (!response.ok) {
-        const data = await response.json();
-        throw new Error(data.error || 'Login failed');
+        let data: { error?: string } = {};
+        try {
+          data = await response.json();
+        } catch {
+          // Ignore JSON parse failures and fall back to a status-based message.
+        }
+        throw new Error(data.error || `Login failed (${response.status})`);
       }
 
       const data = await response.json();
@@ -80,15 +86,20 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setIsLoading(true);
     setError(null);
     try {
-      const response = await fetch('http://localhost:5000/api/auth/register', {
+      const response = await fetch(`${API_BASE_URL}/auth/register`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ name, email, phone, password, role }),
       });
 
       if (!response.ok) {
-        const data = await response.json();
-        throw new Error(data.error || 'Registration failed');
+        let data: { error?: string } = {};
+        try {
+          data = await response.json();
+        } catch {
+          // Ignore JSON parse failures and fall back to a status-based message.
+        }
+        throw new Error(data.error || `Registration failed (${response.status})`);
       }
 
       const data = await response.json();
