@@ -11,10 +11,13 @@ async function apiCall<T>(
   const token = localStorage.getItem('authToken');
   
   try {
-    const headers: HeadersInit = {
+    const headers: Record<string, string> = {
       'Content-Type': 'application/json',
-      ...options.headers,
     };
+
+    if (options.headers) {
+      Object.assign(headers, options.headers as Record<string, string>);
+    }
     
     // Add Authorization header if token exists
     if (token) {

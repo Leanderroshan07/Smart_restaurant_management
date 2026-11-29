@@ -48,7 +48,7 @@ export const PopularCategories: React.FC<PopularCategoriesProps> = ({ categories
               }
               return (
                 <motion.circle
-                  key={cat.name}
+                  key={`${cat.name || 'category'}-${idx}`}
                   initial={{ strokeDasharray: "0 100", strokeDashoffset: 0 }}
                   animate={{ strokeDasharray: `${cat.percentage} 100`, strokeDashoffset: -offset }}
                   transition={{ duration: 1.2, ease: "easeOut", delay: 0.5 + idx * 0.2 }}
@@ -78,7 +78,7 @@ export const PopularCategories: React.FC<PopularCategoriesProps> = ({ categories
       <div className="space-y-3 relative z-10">
         {displayCategories.map((category, index) => (
           <motion.div 
-            key={category.name}
+            key={`${category.name || 'category'}-${index}`}
             initial={{ opacity: 0, x: 10 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay: 1 + index * 0.1 }}

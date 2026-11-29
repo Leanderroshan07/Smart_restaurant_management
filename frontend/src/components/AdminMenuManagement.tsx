@@ -41,12 +41,6 @@ const initialFormData: FormData = {
   image: '',
 };
 
-const SIZE_PRESETS = {
-  small: { width: 300, height: 225, label: 'Small (300×225)' },
-  medium: { width: 400, height: 300, label: 'Medium (400×300)' },
-  large: { width: 600, height: 450, label: 'Large (600×450)' },
-};
-
 export const AdminMenuManagement: React.FC = () => {
   const [menuItems, setMenuItems] = useState<MenuItem[]>([]);
   const [error, setError] = useState<string | null>(null);
@@ -65,7 +59,7 @@ export const AdminMenuManagement: React.FC = () => {
   });
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const imageRef = useRef<HTMLImageElement>(null);
-  const { user } = useAuth();
+  useAuth();
 
   useEffect(() => {
     fetchMenuItems();
@@ -176,7 +170,7 @@ export const AdminMenuManagement: React.FC = () => {
       description: item.description,
       category: item.category,
       price: item.price.toString(),
-      isAvailable: item.isAvailable || true,
+      isAvailable: item.isAvailable ?? true,
       image: item.image,
     });
     setImagePreview(item.image || null);
@@ -190,11 +184,6 @@ export const AdminMenuManagement: React.FC = () => {
     
     if (!formData.name || !formData.description || !formData.category || !formData.price) {
       setError('❌ All fields are required');
-      return;
-    }
-
-    if (!formData.image && !editingId) {
-      setError('❌ Please upload and resize an image');
       return;
     }
 
@@ -355,9 +344,9 @@ export const AdminMenuManagement: React.FC = () => {
             <p>No menu items available. Click "Add Menu Item" to get started!</p>
           </div>
         ) : (
-          menuItems.map((item) => (
+          menuItems.map((item, index) => (
             <motion.div
-              key={item._id}
+              key={item._id || `${item.name}-${index}`}
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
               className="glass-panel rounded-xl border border-cyan-500/10 hover:border-cyan-500/30 transition-all overflow-hidden flex flex-col group"

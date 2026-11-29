@@ -18,7 +18,7 @@ interface OrderSidePanelProps {
   onUpdateQuantity: (id: string, delta: number) => void;
   onPlaceOrder: () => void;
   onDiscardOrder: () => void;
-  availableMenu: { id: string, name: string, price: number, image: string }[];
+  availableMenu: { id: string, name: string, price: number, image?: string }[];
   onReserveTable?: () => void;
   currentTableOrder?: any; // Order object for booked tables
 }
@@ -88,7 +88,7 @@ export const OrderSidePanel: React.FC<OrderSidePanelProps> = ({
                 <h4 className="text-[10px] font-black uppercase tracking-[0.2em] text-[#6b7280] mb-5 font-poppins">Order Items</h4>
                 <div className="flex flex-col gap-3 mb-8">
                   {currentTableOrder.items && currentTableOrder.items.map((item: any, idx: number) => (
-                    <div key={idx} className="bg-[#111726] rounded-[24px] p-4 border border-white/5">
+                    <div key={`${item.id || item.menuItemId || item.name || 'order-item'}-${idx}`} className="bg-[#111726] rounded-[24px] p-4 border border-white/5">
                       <div className="flex justify-between items-center mb-2">
                         <span className="text-[12px] font-bold text-white font-poppins">{item.name}</span>
                         <span className="text-[11px] font-bold text-white/70 font-poppins">₹{item.price}</span>
@@ -106,10 +106,11 @@ export const OrderSidePanel: React.FC<OrderSidePanelProps> = ({
               <div>
                 <h4 className="text-[10px] font-black uppercase tracking-[0.2em] text-[#6b7280] mb-5 font-poppins">Quick Add</h4>
                 <div className="flex flex-col gap-4">
-                  {availableMenu.map((item) => (
+                  {availableMenu.map((item, idx) => (
                     <FoodCard
-                      key={item.id}
+                      key={`${item.id || item.name || 'menu-item'}-${idx}`}
                       {...item}
+                      image={item.image || ''}
                       onAdd={() => onUpdateQuantity(item.id, 1)}
                     />
                   ))}
@@ -120,8 +121,8 @@ export const OrderSidePanel: React.FC<OrderSidePanelProps> = ({
               <div>
                 <h4 className="text-[10px] font-black uppercase tracking-[0.2em] text-[#6b7280] mb-5 font-poppins">Current Order</h4>
                 <div className="flex flex-col gap-3">
-                  {items.map((item) => (
-                    <div key={item.id} className="bg-[#111726] rounded-[24px] p-4 flex flex-col gap-3 border border-white/5">
+                  {items.map((item, idx) => (
+                    <div key={`${item.id || item.name || 'cart-item'}-${idx}`} className="bg-[#111726] rounded-[24px] p-4 flex flex-col gap-3 border border-white/5">
                       <div className="flex justify-between items-center">
                         <span className="text-[12px] font-bold text-white font-poppins truncate max-w-[80px]">{item.name}</span>
                         <span className="text-[11px] font-bold text-white/70 font-poppins">${item.price.toFixed(2)}</span>

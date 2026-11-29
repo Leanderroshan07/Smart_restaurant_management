@@ -6,7 +6,7 @@ interface FoodCardProps {
   id: string;
   name: string;
   price: number;
-  image: string;
+  image?: string;
   onAdd: () => void;
 }
 

@@ -2,18 +2,11 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
   Plus, 
-  Download, 
-  Search, 
-  Bell, 
-  Edit3, 
-  Trash2, 
   CheckCircle2, 
   AlertCircle, 
   TrendingUp,
   ChefHat,
   Eye,
-  Settings as SettingsIcon,
-  ChevronRight,
   ShoppingCart,
   X
 } from 'lucide-react';
@@ -86,6 +79,10 @@ export const MenuManagement: React.FC = () => {
 
   const handleAddToCart = () => {
     if (!selectedItem) return;
+    if (!selectedItem._id) {
+      setError('Selected menu item is missing an ID');
+      return;
+    }
 
     addToCart({
       menuItemId: selectedItem._id,
@@ -167,10 +164,10 @@ export const MenuManagement: React.FC = () => {
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-8">
-            {filteredItems.map(item => (
+            {filteredItems.map((item, index) => (
               <motion.div 
                 layout
-                key={item._id}
+                key={item._id || `${item.name}-${index}`}
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 className="group bg-[#171f33]/40 backdrop-blur-xl rounded-[24px] overflow-hidden flex flex-col border border-white/5 transition-all duration-500 hover:translate-y-[-10px] hover:shadow-[0_20px_50px_rgba(0,0,0,0.4)]"
@@ -215,7 +212,7 @@ export const MenuManagement: React.FC = () => {
                         <input 
                           type="checkbox" 
                           checked={item.isAvailable} 
-                          onChange={() => toggleStock(item._id || '')}
+                          onChange={() => item._id && toggleStock(item._id)}
                           className="sr-only peer"
                         />
                         <div className="w-11 h-6 bg-white/5 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-[#6b7280] after:border-white after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary/80 peer-checked:after:bg-white"></div>

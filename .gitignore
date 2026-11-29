@@ -27,3 +27,23 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+!.env.example
+!**/.env.example
+setup
+
+# Documentation & reports (stored locally in C:\env, not pushed to GitHub)
+ARCHITECTURE.md
+BACKEND_MIGRATION.md
+BOT_LIVE_START_HERE.md
+CROP_AND_FIX_UPDATE.md
+CROP_SAVE_FIXES.md
+MENU_500_ERROR_FIX.md
+MENU_MANAGEMENT_GUIDE.md
+PROJECT_SUMMARY.md
+QUICK_COMMANDS.md
+QUICK_SETUP.md
+READY_TO_START.md
+SETUP_COMPLETE.md
+SETUP_GUIDE.md
+backend/TELEGRAM_BOT_SETUP.md

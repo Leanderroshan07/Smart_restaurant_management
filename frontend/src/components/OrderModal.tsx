@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Plus, Minus, ShoppingCart, X, AlertCircle } from 'lucide-react';
-import { useAuth } from '../context/AuthContext';
 
 interface MenuItem {
   _id: string;
@@ -32,7 +31,6 @@ export const OrderModal: React.FC<OrderModalProps> = ({ isOpen, item, onClose, o
   const [selectedTable, setSelectedTable] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const { user } = useAuth();
 
   useEffect(() => {
     if (isOpen) {

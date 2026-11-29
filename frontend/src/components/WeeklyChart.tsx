@@ -93,7 +93,7 @@ export const WeeklyChart: React.FC<WeeklyChartProps> = ({ data, onTimeframeChang
             const isToday = idx === 5; // Saturday is typically today in the week view
             
             return (
-              <div key={item.day} className="flex-1 flex flex-col items-center group relative h-full justify-end">
+              <div key={`${item.day || 'day'}-${idx}`} className="flex-1 flex flex-col items-center group relative h-full justify-end">
                 {/* Order Count Bar */}
                 <motion.div
                   initial={{ height: 0 }}

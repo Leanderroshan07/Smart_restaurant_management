@@ -1,14 +1,12 @@
 import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { 
   Clock, 
   CheckCircle, 
   AlertCircle, 
   Trash2, 
-  Eye,
   ChefHat,
   RefreshCw,
-  Filter
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
@@ -36,7 +34,7 @@ export const AdminOrders: React.FC = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [statusFilter, setStatusFilter] = useState<string>('all');
-  const { user } = useAuth();
+  useAuth();
 
   const statusColors: Record<string, string> = {
     pending: 'bg-yellow-500/20 text-yellow-300 border-yellow-500/30',
@@ -241,6 +239,10 @@ export const AdminOrders: React.FC = () => {
         ) : (
           <div className="space-y-3 pb-6">
             {sortedOrders.map(order => (
+              (() => {
+                const nextStatus = getNextStatus(order.status);
+
+                return (
               <motion.div
                 key={order._id}
                 layout
@@ -279,14 +281,14 @@ export const AdminOrders: React.FC = () => {
 
                 {/* Action Buttons */}
                 <div className="flex gap-2">
-                  {getNextStatus(order.status) && (
+                  {nextStatus && (
                     <motion.button
                       whileHover={{ scale: 1.05 }}
                       whileTap={{ scale: 0.95 }}
-                      onClick={() => updateOrderStatus(order._id, getNextStatus(order.status)!)}
+                      onClick={() => updateOrderStatus(order._id, nextStatus)}
                       className="flex-1 px-4 py-2 bg-cyan-500/20 border border-cyan-500/50 text-cyan-300 font-bold rounded-lg hover:bg-cyan-500/30 transition-all text-sm"
                     >
-                      → {getNextStatus(order.status)?.charAt(0).toUpperCase() + getNextStatus(order.status)?.slice(1)}
+                      → {nextStatus.charAt(0).toUpperCase() + nextStatus.slice(1)}
                     </motion.button>
                   )}
                   {!['completed', 'cancelled'].includes(order.status) && (
@@ -301,6 +303,8 @@ export const AdminOrders: React.FC = () => {
                   )}
                 </div>
               </motion.div>
+                );
+              })()
             ))}
           </div>
         )}

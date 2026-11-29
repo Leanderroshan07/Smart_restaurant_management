@@ -4,9 +4,6 @@ import {
   CreditCard,
   QrCode,
   Banknote,
-  Download,
-  Printer,
-  ChevronRight,
   CheckCircle2,
   Clock,
   AlertCircle,
@@ -73,9 +70,9 @@ export const Billing: React.FC = () => {
       // Admins/managers can see all orders, regular users see their own
       let data: any[] = [];
       if (user && (user.role === 'admin' || user.role === 'manager')) {
-        data = await ordersAPI.getAll();
+        data = await ordersAPI.getAll() as any[];
       } else {
-        data = await ordersAPI.getMyOrders();
+        data = await ordersAPI.getMyOrders() as any[];
       }
 
       // Sort by newest first

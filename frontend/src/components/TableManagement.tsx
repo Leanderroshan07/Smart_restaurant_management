@@ -1,8 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { TableCard } from './TableCard';
 import { OrderSidePanel } from './OrderSidePanel';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Plus, Edit2, Trash2, Users, AlertCircle, CheckCircle2 } from 'lucide-react';
+import { AnimatePresence } from 'framer-motion';
+import { Plus, Edit2, Trash2, AlertCircle } from 'lucide-react';
+import { API_BASE_URL } from '../lib/api';
 
 interface Table {
   _id?: string;
@@ -35,7 +36,7 @@ interface MenuItemData {
 
 export const TableManagement: React.FC = () => {
   const [tables, setTables] = useState<Table[]>([]);
-  const [reservations, setReservations] = useState<Record<string, Reservation>>({});
+  const [, setReservations] = useState<Record<string, Reservation>>({});
   const [selectedDate, setSelectedDate] = useState(new Date().toISOString().split('T')[0]);
   const [selectedTableId, setSelectedTableId] = useState<string | null>(null);
   const [orderStep, setOrderStep] = useState<'select-table' | 'select-food'>('select-table');
@@ -44,9 +45,8 @@ export const TableManagement: React.FC = () => {
   const [menu, setMenu] = useState<MenuItemData[]>([]);
   const [loading, setLoading] = useState(true);
   const [isAdminMode, setIsAdminMode] = useState(false);
-  const [editingTable, setEditingTable] = useState<Table | null>(null);
+  const [, setEditingTable] = useState<Table | null>(null);
   const [newTableCapacity, setNewTableCapacity] = useState(4);
-  const [blockedUsers, setBlockedUsers] = useState<string[]>([]);
   const [currentTableOrder, setCurrentTableOrder] = useState<any>(null);
 
   useEffect(() => {
@@ -90,11 +90,24 @@ export const TableManagement: React.FC = () => {
 
   const fetchMenu = async () => {
     try {
-      // Fetch from backend or start with empty
-      const defaultMenu: MenuItemData[] = [];
-      setMenu(defaultMenu);
+      const response = await fetch(`${API_BASE_URL}/menu/items`);
+
+      if (!response.ok) {
+        throw new Error('Failed to fetch menu items');
+      }
+
+      const data = await response.json();
+      const mappedMenu: MenuItemData[] = (Array.isArray(data) ? data : []).map((item: any) => ({
+        id: item._id || item.id || item.name,
+        name: item.name,
+        price: item.price,
+        image: item.image,
+      }));
+
+      setMenu(mappedMenu);
     } catch (err) {
       console.error('Failed to fetch menu:', err);
+      setMenu([]);
     }
   };
 
@@ -166,18 +179,8 @@ export const TableManagement: React.FC = () => {
     setEditingTable(table);
   };
 
-  const handleUpdateTable = () => {
-    if (!editingTable) return;
-    setTables(tables.map(t => t.id === editingTable.id ? editingTable : t));
-    setEditingTable(null);
-  };
-
   const handleDeleteTable = (tableId: string) => {
     setTables(tables.filter(t => t.id !== tableId));
-  };
-
-  const handleBlockUser = (userId: string) => {
-    setBlockedUsers([...blockedUsers, userId]);
   };
 
   const updateQuantity = (menuId: string, delta: number) => {
@@ -423,20 +426,6 @@ export const TableManagement: React.FC = () => {
               </div>
             </div>
 
-            {/* Blocked Users */}
-            {blockedUsers.length > 0 && (
-              <div>
-                <label className="text-[12px] text-text-secondary font-bold uppercase mb-2 block">Blocked Users</label>
-                <div className="space-y-1 text-[12px] text-text-dim">
-                  {blockedUsers.map(user => (
-                    <div key={user} className="flex justify-between items-center p-1 bg-red-500/10 rounded">
-                      <span>{user}</span>
-                      <button className="text-[10px] text-red-400 hover:text-red-300">unblock</button>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
           </div>
         )}
       </div>
